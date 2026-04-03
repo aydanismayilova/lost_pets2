@@ -1,0 +1,54 @@
+{% extends 'pets/base.html' %}
+
+{% block title %}Ana Səhifə - Lost & Found Pets{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4">🐕 İtirilmiş və Tapılmış Heyvanlar</h1>
+        <p class="lead">Azerbaycanda itirilmiş heyvanları tapmaq üçün birlikdə çalışaq</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-light btn-lg me-2">Qeydiyyatdan Keç</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">Daxil Ol</a>
+        {% else %}
+            <div class="alert alert-light mt-4" style="background: rgba(255,255,255,0.9);">
+                <h4>Xoş gəldin, {{ user.get_full_name|default:user.username }}! 🎉</h4>
+                <p>Siz artıq sistemə daxil olmusunuz. Tezliklə elan yerləşdirmək imkanınız olacaq.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h3>🐱 Heyvanınız İtibsə</h3>
+                    <p>Elan yerləşdirin və ətrafdakı insanların sizə kömək etməsinə imkan yaradın.</p>
+                    <button class="btn btn-primary" {% if not user.is_authenticated %}disabled{% endif %}>
+                        İtən Heyvan Elanı
+                    </button>
+                    {% if not user.is_authenticated %}
+                        <small class="d-block text-muted mt-2">Elan yerləşdirmək üçün daxil olun</small>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h3>🐶 Heyvan Tapmısınızsa</h3>
+                    <p>Tapdığınız heyvanı şəkillə və təsvirlə paylaşın, sahibinə çatdırın.</p>
+                    <button class="btn btn-success" {% if not user.is_authenticated %}disabled{% endif %}>
+                        Tapılan Heyvan Elanı
+                    </button>
+                    {% if not user.is_authenticated %}
+                        <small class="d-block text-muted mt-2">Elan yerləşdirmək üçün daxil olun</small>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'pets/base.html' %}
+
+{% block title %}Qeydiyyat - Lost & Found Pets{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>📝 Qeydiyyat</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">İstifadəçi adı *</label>
+                            {{ form.username }}
+                            <small class="text-muted">Tələb olunur. 150 simvol və ya az. Hərflər, rəqəmlər və @/./+/-/_</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_first_name" class="form-label">Ad</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_last_name" class="form-label">Soyad</label>
+                            {{ form.last_name }}
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Email *</label>
+                            {{ form.email }}
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_password1" class="form-label">Şifrə *</label>
+                            {{ form.password1 }}
+                            <small class="text-muted">Şifrəniz digər məlumatlarınıza çox bənzəməməlidir. Ən azı 8 simvol olmalıdır.</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_password2" class="form-label">Şifrə təkrarı *</label>
+                            {{ form.password2 }}
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Qeydiyyatdan Keç</button>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <p class="mb-0">Artıq hesabınız var? <a href="{% url 'login' %}">Daxil olun</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
